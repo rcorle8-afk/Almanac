@@ -275,7 +275,8 @@ class TestBoards:
 
 
 class TestApi:
-    def test_the_overview_before_anyone_sits(self, app_db):
+    def test_the_overview_before_anyone_sits(self, app_db, monkeypatch):
+        monkeypatch.setenv("OPEN_TABLE", "1")
         app_module.hub.rooms.pop(ENDLESS_CODE, None)
         answer = TestClient(app_module.app).get("/api/open").json()
         assert answer["code"] == "OPEN" and answer["people"] == 0 and answer["running"] is False

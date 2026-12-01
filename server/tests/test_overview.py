@@ -100,8 +100,10 @@ class TestThePage:
         assert status["questions_playable"] == len(app_module.hub.questions) and status["questions_in_bank"] >= 400
         assert status["uptime_seconds"] >= 0 and status["started_at"].startswith("20") and status["database_bytes"] > 0
         assert [switch["name"] for switch in status["switches"]] == [
-            "Sign in with Google", "Phone notifications", "Nightly live game", "Dev sign-in", "Unverified questions",
+            "Sign in with Google", "Phone notifications", "Nightly live game", "Open table", "Dev sign-in", "Unverified questions",
         ]
+        hidden = {switch["name"]: (switch["on"], switch["expected"]) for switch in status["switches"]}
+        assert hidden["Nightly live game"] == hidden["Open table"] == (False, False)  # hidden for now, and meant to be
         assert all(isinstance(switch["on"], bool) for switch in status["switches"])
         users = next(table for table in before["tables"] if table["name"] == "users")
         assert users["rows"] == 2 and users["about"]

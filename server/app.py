@@ -38,6 +38,10 @@ ROOT_FILES = {
     "icon-192.png": "image/png",
     "icon-512.png": "image/png",
     "apple-touch-icon.png": "image/png",
+    # Ryan and Marc's plan for the FinTech @ IU co-presidency (Dec 1, 2026): one standalone page,
+    # reached only by its address, and no part of the game. Remove this line and
+    # client/public/plan.html when it's no longer wanted.
+    "plan.html": "text/html",
 }
 
 @asynccontextmanager

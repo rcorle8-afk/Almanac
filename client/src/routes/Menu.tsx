@@ -108,9 +108,11 @@ interface PlayProps {
   account: Account | null;
   /** The sign-in box, for a guest; nothing once signed in. */
   signIn: ReactNode;
+  /** Which of the hidden modes the server has switched on (none, since Dec 1, 2026). */
+  modes: { live: boolean; open: boolean };
 }
 
-function PlayScreen({ account, signIn }: PlayProps) {
+function PlayScreen({ account, signIn, modes }: PlayProps) {
   const params = new URLSearchParams(location.search);
   const [code, setCode] = useState(params.get("room") ?? "");
   const [name, setName] = useState("");
@@ -123,16 +125,19 @@ function PlayScreen({ account, signIn }: PlayProps) {
     if (accountName) setName((current) => current || accountName.slice(0, NAME_LIMIT));
   }, [accountName]);
 
+  // The open table and the live game are only asked about, and only offered below, while the
+  // server has them switched on.
   useEffect(() => {
+    if (!modes.open && !modes.live) return;
     const load = () => {
       if (document.visibilityState !== "visible") return;
-      fetchOpen().then(setOpen).catch(() => undefined);
-      fetchLive().then(setLive).catch(() => undefined);
+      if (modes.open) fetchOpen().then(setOpen).catch(() => undefined);
+      if (modes.live) fetchLive().then(setLive).catch(() => undefined);
     };
     load();
     const poll = window.setInterval(load, REFRESH_MS);
     return () => window.clearInterval(poll);
-  }, []);
+  }, [modes.open, modes.live]);
 
   function join(event: FormEvent) {
     event.preventDefault();
@@ -193,8 +198,8 @@ function PlayScreen({ account, signIn }: PlayProps) {
       </form>
 
       <nav className={styles.menuRows} aria-label="More ways to play">
-        <Row href="/open" lead={<Tag>OPEN</Tag>} title="Trade anyone, any time" detail={openDetail(open)} />
-        {live?.on !== false && (
+        {modes.open && <Row href="/open" lead={<Tag>OPEN</Tag>} title="Trade anyone, any time" detail={openDetail(open)} />}
+        {modes.live && live?.on !== false && (
           <Row
             href="/live"
             lead={<Tag>LIVE</Tag>}
@@ -303,6 +308,7 @@ export function Menu() {
   const [account, setAccount] = useState<Account | null>(null);
   const [asked, setAsked] = useState(false); // /api/me has answered: a guest is known to be one
   const [canSignIn, setCanSignIn] = useState(false);
+  const [modes, setModes] = useState({ live: false, open: false });
   const [overview, setOverview] = useState<Overview | null>(null);
   const [nudge, setNudge] = useState(false);
   const signInBox = useRef<HTMLDivElement>(null);
@@ -315,7 +321,10 @@ export function Menu() {
       .catch(() => undefined)
       .finally(() => setAsked(true));
     fetchConfig()
-      .then((config) => setCanSignIn(Boolean(config.google_client_id) || config.dev_login))
+      .then((config) => {
+        setCanSignIn(Boolean(config.google_client_id) || config.dev_login);
+        setModes({ live: Boolean(config.live_game), open: Boolean(config.open_table) });
+      })
       .catch(() => undefined);
   }, []);
 
@@ -407,6 +416,7 @@ export function Menu() {
           <div className={styles.menuColumn}>
             <PlayScreen
               account={account}
+              modes={modes}
               signIn={
                 guest &&
                 canSignIn && (

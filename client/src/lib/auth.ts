@@ -27,6 +27,10 @@ export interface Account {
 export interface AuthConfig {
   google_client_id: string;
   dev_login: boolean;
+  // The crowd modes are built but hidden for now (server/features.py); the menu offers one
+  // only while the server has it switched on.
+  live_game?: boolean;
+  open_table?: boolean;
 }
 
 export interface RecentGame {

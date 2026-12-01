@@ -31,6 +31,10 @@ export interface OpenOverview {
 
 export async function fetchOpen(): Promise<OpenOverview> {
   const response = await fetch("/api/open", { credentials: "same-origin" });
-  if (!response.ok) throw new Error("The open table couldn't be loaded.");
+  if (!response.ok) {
+    // Hidden for now (server/features.py): the server says so in words worth showing.
+    const detail = await response.json().then((body) => body.detail, () => null);
+    throw new Error(typeof detail === "string" ? detail : "The open table couldn't be loaded.");
+  }
   return response.json();
 }

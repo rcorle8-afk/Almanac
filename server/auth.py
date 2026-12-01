@@ -8,7 +8,7 @@ import os
 from fastapi import APIRouter, HTTPException, Query, Request, Response
 from pydantic import BaseModel, Field
 
-from server import achievements, social
+from server import achievements, features, social
 from server.moderation import clean_bio
 
 GOOGLE_CLIENT_ID = os.environ.get("GOOGLE_CLIENT_ID", "")
@@ -66,7 +66,14 @@ router = APIRouter(prefix="/api")
 
 @router.get("/config")
 def config() -> dict:
-    return {"google_client_id": GOOGLE_CLIENT_ID, "dev_login": ALLOW_DEV_LOGIN}
+    """What the client needs to know before anyone signs in: how sign-in works here, and which
+    of the hidden modes are switched on, so the menu only offers what can be played."""
+    return {
+        "google_client_id": GOOGLE_CLIENT_ID,
+        "dev_login": ALLOW_DEV_LOGIN,
+        "live_game": features.live_game(),
+        "open_table": features.open_table(),
+    }
 
 
 @router.post("/auth/google")

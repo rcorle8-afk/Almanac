@@ -1,15 +1,6 @@
 {
- "refreshed_at": "2026-11-19T19:07:10+00:00",
- "principles": [
-  {
-   "order": 0,
-   "principle": "The Program is Social, not the Game"
-  },
-  {
-   "order": 1,
-   "principle": "The Game is the Core Product, not the Business"
-  }
- ],
+ "refreshed_at": "2026-12-01T21:23:06+00:00",
+ "principles": [],
  "goals": [
   {
    "section": "Real Life Integration",
@@ -68,7 +59,7 @@
   },
   {
    "section": "Real Life Integration",
-   "goal": "Visibility: Google page",
+   "goal": "Visibility: Google search page",
    "depth": 1,
    "parent": null,
    "order": 5,
@@ -227,7 +218,7 @@
    "parent": null,
    "order": 19,
    "status": "planned",
-   "note": "Last in M6: it needs enough players to match. The nightly live game (built Nov 10) comes first to gather them.",
+   "note": "Last in M6: it needs enough players to match. The nightly live game (built Nov 10, hidden since Dec 1) comes first to gather them.",
    "milestone": "M6",
    "since": ""
   },
@@ -600,8 +591,8 @@
    "depth": 1,
    "parent": null,
    "order": 53,
-   "status": "done",
-   "note": "Live Nov 11 at /open: room OPEN, a question in under a minute, idles when nobody is there.",
+   "status": "planned",
+   "note": "Built, and live at /open from Nov 11 to Dec 1: room OPEN, a question in under a minute, idles when nobody is there. Hidden since Dec 1, 2026 until later in development; OPEN_TABLE=1 brings it back.",
    "milestone": "M6",
    "since": "2026-11-11"
   },
@@ -611,8 +602,8 @@
    "depth": 1,
    "parent": null,
    "order": 54,
-   "status": "done",
-   "note": "Live Nov 11: one shared wrong view per question, market-making quotes that learn from trades and the hint.",
+   "status": "planned",
+   "note": "Built Nov 11: one shared wrong view per question, market-making quotes that learn from trades and the hint. Hidden with the open table since Dec 1, 2026.",
    "milestone": "M6",
    "since": "2026-11-11"
   },
@@ -622,8 +613,8 @@
    "depth": 1,
    "parent": null,
    "order": 55,
-   "status": "done",
-   "note": "Live Nov 11. Points won off the house pay a quarter of the coins; sitting idle earns nothing.",
+   "status": "planned",
+   "note": "Built Nov 11: points won off the house pay a quarter of the coins; sitting idle earns nothing. Hidden with the open table since Dec 1, 2026; what was earned is kept.",
    "milestone": "M6",
    "since": "2026-11-11"
   },
@@ -661,11 +652,22 @@
    "since": ""
   },
   {
+   "section": "Endless table",
+   "goal": "The open table and the nightly live game hidden until later in development",
+   "depth": 1,
+   "parent": null,
+   "order": 59,
+   "status": "done",
+   "note": "Live Dec 1 (decided Nov 20): neither is offered or playable; each has one switch (OPEN_TABLE, LIVE_MODE) that brings it back. Nothing saved was removed.",
+   "milestone": "M6",
+   "since": "2026-12-01"
+  },
+  {
    "section": "Team tools",
    "goal": "A players page: every account's XP, prestige, coins and record",
    "depth": 1,
    "parent": null,
-   "order": 59,
+   "order": 60,
    "status": "done",
    "note": "Live Nov 17 at /admin/players: a sortable, searchable table read live from the game, with totals and an Excel download.",
    "milestone": "M5",
@@ -676,7 +678,7 @@
    "goal": "Teammates can be given view access to the players page",
    "depth": 1,
    "parent": null,
-   "order": 60,
+   "order": 61,
    "status": "done",
    "note": "Live Nov 17: admins add a teammate by email on the page; teammates can view and download but see no emails or accuracy flags.",
    "milestone": "M5",
@@ -687,7 +689,7 @@
    "goal": "An overview page: the app's structure, services and live status in one place",
    "depth": 1,
    "parent": null,
-   "order": 61,
+   "order": 62,
    "status": "done",
    "note": "Live Nov 17 at /admin/overview: a chart of the app's layers, every page, module and table, the outside services, and live status.",
    "milestone": "M5",
@@ -698,7 +700,7 @@
    "goal": "Plans and goals where every contributor can see them",
    "depth": 1,
    "parent": null,
-   "order": 62,
+   "order": 63,
    "status": "done",
    "note": "Live Nov 17: milestones, what is in progress and next, every goal by area, and what shipped when, on the same page.",
    "milestone": "M5",
@@ -709,11 +711,99 @@
    "goal": "Legendary and mythical items animate on every page",
    "depth": 1,
    "parent": null,
-   "order": 63,
+   "order": 64,
    "status": "done",
    "note": "Live Nov 17: on the host screen, the phone's game view and the leaderboards, legendary and mythical effects, outfits and banners keep moving; everything else still holds still there.",
    "milestone": "M2.6",
    "since": "2026-11-17"
+  },
+  {
+   "section": "Desktop overhaul",
+   "goal": "A plan for computers: one frame, every page, in stages",
+   "depth": 1,
+   "parent": null,
+   "order": 65,
+   "status": "done",
+   "note": "Written Nov 20 as docs/desktop-overhaul.md: what is wrong at 1440 wide, the frame, each page's layout, accessibility, six stages and the decisions still open.",
+   "milestone": "",
+   "since": "2026-11-20"
+  },
+  {
+   "section": "Desktop overhaul",
+   "goal": "Host a game is on the home page without scrolling, and one click from any page",
+   "depth": 1,
+   "parent": null,
+   "order": 66,
+   "status": "planned",
+   "note": "Stages 0 and 1. Today it is a 64px row under the join form; a first-time host took ten seconds to find it.",
+   "milestone": "",
+   "since": ""
+  },
+  {
+   "section": "Desktop overhaul",
+   "goal": "One frame on a computer: the same top bar and section links on every page",
+   "depth": 1,
+   "parent": null,
+   "order": 67,
+   "status": "planned",
+   "note": "Stage 1. From 1024px wide: the wordmark, Play, Social, Customization, Join and Host, the bell and an avatar menu. Phones keep their bottom bar.",
+   "milestone": "",
+   "since": ""
+  },
+  {
+   "section": "Desktop overhaul",
+   "goal": "Home on a computer: Join and Host side by side, then Social and Customization",
+   "depth": 1,
+   "parent": null,
+   "order": 68,
+   "status": "planned",
+   "note": "Stage 1. Replaces the three 378px columns; Social and Customization become full pages.",
+   "milestone": "",
+   "since": ""
+  },
+  {
+   "section": "Desktop overhaul",
+   "goal": "Social, leaderboard, group, profile and game pages laid out for a wide screen",
+   "depth": 1,
+   "parent": null,
+   "order": 69,
+   "status": "planned",
+   "note": "Stage 2. Each is one 480px column today, a third of a 1440 window.",
+   "milestone": "",
+   "since": ""
+  },
+  {
+   "section": "Desktop overhaul",
+   "goal": "Locker, marketplace, Academia and achievements laid out for a wide screen",
+   "depth": 1,
+   "parent": null,
+   "order": 70,
+   "status": "planned",
+   "note": "Stage 3. The marketplace is 11 screens tall today; the avatar preview stays in view beside a wide grid.",
+   "milestone": "",
+   "since": ""
+  },
+  {
+   "section": "Desktop overhaul",
+   "goal": "A desktop view for players at the table",
+   "depth": 1,
+   "parent": null,
+   "order": 71,
+   "status": "planned",
+   "note": "Stage 4, if Ryan wants it: the market, the order ticket and your position side by side, with keys for price and size.",
+   "milestone": "",
+   "since": ""
+  },
+  {
+   "section": "Desktop overhaul",
+   "goal": "Every public page passes WCAG 2.1 AA",
+   "depth": 1,
+   "parent": null,
+   "order": 72,
+   "status": "planned",
+   "note": "Checked each stage, signed off in stage 5: keyboard only, a screen reader, 200% zoom, nothing readable under 13px on a computer.",
+   "milestone": "",
+   "since": ""
   }
  ],
  "milestones": [
@@ -787,7 +877,7 @@
    "status": "in_progress",
    "shipped": "",
    "summary": "Live mode, anti-cheat, the open table, nearby games, matchmaking, public rooms, app-store wrappers.",
-   "open": "Anti-cheat flagging and the nightly 9 PM live game are live (Nov 10), and the open table (Nov 11). Still to come: live reminders and watching, a second open table, nearby games, matchmaking, public rooms and app wrappers."
+   "open": "Anti-cheat flagging is live (Nov 10). The nightly 9 PM live game (Nov 10) and the open table (Nov 11) are built and were live until Dec 1, 2026, when both were hidden until later in development. Still to come: bringing them back, live reminders and watching, a second open table, nearby games, matchmaking, public rooms and app wrappers."
   }
  ],
  "timeline": [
@@ -860,18 +950,28 @@
    "date": "2026-11-17",
    "title": "A quieter host invite and social pages",
    "detail": "The host's group invite became one small button that shows the host's groups only when pressed, and the social pages stopped naming prestige: the star and the number stay, the word doesn't."
+  },
+  {
+   "date": "2026-11-20",
+   "title": "A plan for computers",
+   "detail": "The desktop overhaul, planned: one frame for every page, Host a game one click away, each page laid out for a wide screen, in six stages. Nothing built yet."
+  },
+  {
+   "date": "2026-12-01",
+   "title": "The live game and the open table hidden",
+   "detail": "The nightly live game and the open table are switched off until later in development, each behind one switch. Decided Nov 20; live with the Dec 1 deploy."
   }
  ],
  "snapshot": [
   {
-   "date": "2026-11-19",
-   "goals_done": 37,
-   "goals_total": 64,
+   "date": "2026-12-01",
+   "goals_done": 36,
+   "goals_total": 73,
    "milestones_done": 7,
    "milestones_total": 9,
-   "tests": 716,
-   "code_files": 128,
-   "code_lines": 34075,
+   "tests": 720,
+   "code_files": 130,
+   "code_lines": 34233,
    "questions_servable": 365,
    "questions_total": 432,
    "case_questions_servable": 51,
@@ -1024,6 +1124,126 @@
    "tests": 716,
    "code_files": 128,
    "code_lines": 34075,
+   "questions_servable": 365,
+   "questions_total": 432,
+   "case_questions_servable": 51,
+   "accounts": null,
+   "games": null
+  },
+  {
+   "date": "2026-11-20",
+   "goals_done": 36,
+   "goals_total": 73,
+   "milestones_done": 7,
+   "milestones_total": 9,
+   "tests": 720,
+   "code_files": 130,
+   "code_lines": 34229,
+   "questions_servable": 365,
+   "questions_total": 432,
+   "case_questions_servable": 51,
+   "accounts": null,
+   "games": null
+  },
+  {
+   "date": "2026-11-21",
+   "goals_done": 36,
+   "goals_total": 73,
+   "milestones_done": 7,
+   "milestones_total": 9,
+   "tests": 720,
+   "code_files": 130,
+   "code_lines": 34229,
+   "questions_servable": 365,
+   "questions_total": 432,
+   "case_questions_servable": 51,
+   "accounts": null,
+   "games": null
+  },
+  {
+   "date": "2026-11-22",
+   "goals_done": 36,
+   "goals_total": 73,
+   "milestones_done": 7,
+   "milestones_total": 9,
+   "tests": 720,
+   "code_files": 130,
+   "code_lines": 34229,
+   "questions_servable": 365,
+   "questions_total": 432,
+   "case_questions_servable": 51,
+   "accounts": null,
+   "games": null
+  },
+  {
+   "date": "2026-11-24",
+   "goals_done": 36,
+   "goals_total": 73,
+   "milestones_done": 7,
+   "milestones_total": 9,
+   "tests": 720,
+   "code_files": 130,
+   "code_lines": 34229,
+   "questions_servable": 365,
+   "questions_total": 432,
+   "case_questions_servable": 51,
+   "accounts": null,
+   "games": null
+  },
+  {
+   "date": "2026-11-27",
+   "goals_done": 36,
+   "goals_total": 73,
+   "milestones_done": 7,
+   "milestones_total": 9,
+   "tests": 720,
+   "code_files": 130,
+   "code_lines": 34229,
+   "questions_servable": 365,
+   "questions_total": 432,
+   "case_questions_servable": 51,
+   "accounts": null,
+   "games": null
+  },
+  {
+   "date": "2026-11-28",
+   "goals_done": 36,
+   "goals_total": 73,
+   "milestones_done": 7,
+   "milestones_total": 9,
+   "tests": 720,
+   "code_files": 130,
+   "code_lines": 34229,
+   "questions_servable": 365,
+   "questions_total": 432,
+   "case_questions_servable": 51,
+   "accounts": null,
+   "games": null
+  },
+  {
+   "date": "2026-11-30",
+   "goals_done": 36,
+   "goals_total": 73,
+   "milestones_done": 7,
+   "milestones_total": 9,
+   "tests": 720,
+   "code_files": 130,
+   "code_lines": 34229,
+   "questions_servable": 365,
+   "questions_total": 432,
+   "case_questions_servable": 51,
+   "accounts": null,
+   "games": null
+  },
+  {
+   "date": "2026-12-01",
+   "goals_done": 36,
+   "goals_total": 73,
+   "milestones_done": 7,
+   "milestones_total": 9,
+   "tests": 720,
+   "code_files": 130,
+   "code_lines": 34233,
    "questions_servable": 365,
    "questions_total": 432,
    "case_questions_servable": 51,

@@ -20,7 +20,7 @@ from typing import Any
 
 from pydantic import BaseModel, ValidationError
 
-from server import achievements, anticheat, social
+from server import achievements, anticheat, features, social
 from server.db import Database, EndlessResult, FillRecord, GameResult, QuoteRecord, RoundRecord, SeatRecord
 from server.engine.models import (
     BookSnapshot,
@@ -1612,7 +1612,8 @@ class Hub:
     def _find_room(self, code: str) -> Room:
         code = code.strip().upper()
         room = self.rooms.get(code)
-        if room is None and code == ENDLESS_CODE:
+        # The open table opens for whoever asks for it, while it is switched on (features.py).
+        if room is None and code == ENDLESS_CODE and features.open_table():
             room = self.endless_table()
         if room is None:
             raise RoomError("room_not_found", "No room has that code.")

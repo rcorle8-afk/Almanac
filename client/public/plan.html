@@ -1,0 +1,540 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#060a12" />
+    <meta name="robots" content="noindex" />
+    <title>Ryan &amp; Marc for FinTech @ IU: The Plan</title>
+    <meta name="description" content="What changes, when it happens, and what you can hold us to: project teams, a research track, a Fin + Tech skill ladder and a club built for new members." />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="Ryan &amp; Marc for FinTech @ IU: The Plan" />
+    <meta property="og:description" content="What changes, when it happens, and what you can hold us to." />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <!-- A standalone page: no script, no build step, no outside files. Colours are the app's own
+         (client/src/global.css): black, white and blue. Served from the site root by ROOT_FILES
+         in server/app.py. -->
+    <style>
+      :root {
+        --bg: #000;
+        --panel: #0a0d12;
+        --panel-strong: #121823;
+        --line: #1b2330;
+        --line-strong: #2a3647;
+        --text: #fff;
+        --soft: #c9d1dc;
+        --muted: #8b97a8;
+        --blue: #3d8bff;
+        --blue-dim: rgb(61 139 255 / 16%);
+        --sky: #7cc4ff;
+        --sky-dim: rgb(124 196 255 / 14%);
+        --font-sans: "Inter Variable", Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+        --font-mono: "JetBrains Mono Variable", ui-monospace, "Cascadia Mono", Consolas, monospace;
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; scroll-padding-top: 72px; }
+      @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+      body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.6 var(--font-sans); }
+      a { color: var(--sky); }
+      a:focus-visible, summary:focus-visible { outline: 2px solid var(--sky); outline-offset: 3px; border-radius: 6px; }
+      h1, h2, h3, p, ul, ol, dl, dd { margin: 0; }
+      ul, ol { padding: 0; list-style: none; }
+
+      .skip { position: absolute; left: 12px; top: -60px; background: var(--blue); color: #000; padding: 10px 14px; border-radius: 8px; font-weight: 600; z-index: 20; }
+      .skip:focus { top: 12px; }
+
+      .wrap { max-width: 800px; margin: 0 auto; padding: 0 20px; }
+
+      /* Header */
+      .hero { padding-top: 56px; padding-bottom: 32px; }
+      .eyebrow { font: 600 13px/1.4 var(--font-sans); letter-spacing: 0.14em; text-transform: uppercase; color: var(--blue); }
+      h1 { font-size: clamp(2.2rem, 8vw, 3.4rem); line-height: 1.05; letter-spacing: -0.02em; margin-top: 12px; }
+      .lead { margin-top: 18px; font-size: 1.12rem; color: var(--soft); }
+      .lead a { font-weight: 600; }
+      .byline { margin-top: 18px; font-size: 0.9rem; color: var(--muted); }
+
+      /* Section links */
+      .toc { position: sticky; top: 0; z-index: 10; background: rgb(0 0 0 / 92%); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+      .toc ul { display: flex; gap: 8px; overflow-x: auto; padding: 10px 20px; max-width: 800px; margin: 0 auto; scrollbar-width: none; }
+      .toc ul::-webkit-scrollbar { display: none; }
+      .toc a { display: block; white-space: nowrap; padding: 8px 14px; border: 1px solid var(--line-strong); border-radius: 999px; color: var(--text); text-decoration: none; font-size: 0.9rem; font-weight: 600; }
+      .toc a:hover { border-color: var(--blue); }
+
+      /* Sections */
+      section { padding: 44px 0 8px; }
+      h2 { font-size: 1.7rem; line-height: 1.15; letter-spacing: -0.01em; }
+      h2 .num { display: inline-block; min-width: 1.9em; margin-right: 10px; padding: 2px 0; text-align: center; border-radius: 8px; background: var(--blue-dim); color: var(--sky); font: 600 0.8em/1.4 var(--font-mono); vertical-align: 0.08em; }
+      .intro { margin-top: 12px; font-size: 1.08rem; color: var(--soft); }
+      h3 { font-size: 1.08rem; line-height: 1.3; margin-top: 30px; }
+      p + p { margin-top: 12px; }
+      .note { margin-top: 12px; color: var(--muted); font-size: 0.95rem; }
+      strong { font-weight: 650; }
+
+      .bullets { margin-top: 12px; display: grid; gap: 10px; }
+      .bullets li { padding-left: 20px; position: relative; color: var(--soft); }
+      .bullets li::before { content: ""; position: absolute; left: 2px; top: 0.72em; width: 7px; height: 7px; border-radius: 50%; background: var(--blue); }
+      .bullets strong { color: var(--text); }
+
+      .steps { margin-top: 12px; display: grid; gap: 10px; counter-reset: step; }
+      .steps li { counter-increment: step; display: grid; grid-template-columns: 2.1em 1fr; gap: 10px; color: var(--soft); }
+      .steps li::before { content: counter(step); height: 2.1em; display: grid; place-items: center; border-radius: 50%; border: 1px solid var(--line-strong); color: var(--sky); font: 600 0.85rem var(--font-mono); }
+      .steps strong { color: var(--text); }
+
+      /* Cards */
+      .cards { margin-top: 16px; display: grid; gap: 12px; }
+      .card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 18px; }
+      .card h3 { margin-top: 0; }
+      .card > p { margin-top: 6px; color: var(--soft); }
+      .card dl { margin-top: 10px; display: grid; gap: 8px; }
+      .card dt { font: 600 0.72rem/1.4 var(--font-sans); letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+      .card dd { color: var(--soft); }
+      .when { display: inline-block; margin-top: 12px; padding: 3px 10px; border-radius: 999px; background: var(--blue-dim); color: var(--sky); font-size: 0.82rem; font-weight: 600; }
+      .callout { margin-top: 18px; background: var(--panel-strong); border: 1px solid var(--line-strong); border-left: 3px solid var(--blue); border-radius: 12px; padding: 16px 18px; color: var(--soft); }
+      .callout strong { color: var(--text); }
+
+      /* Rows: a label, a body, and something on the right */
+      .rows { margin-top: 16px; border-top: 1px solid var(--line); }
+      .rows > li { display: grid; grid-template-columns: 1fr; gap: 4px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+      .rows .name { font-weight: 650; }
+      .rows .what { color: var(--soft); }
+      .rows .side { color: var(--sky); font-size: 0.9rem; font-weight: 600; }
+
+      /* Skill ladder */
+      .ladder > li { grid-template-columns: 4.6em 1fr; column-gap: 14px; align-items: start; }
+      .ladder .wk { font: 600 0.85rem/1.9 var(--font-mono); color: var(--muted); }
+      .tag { display: inline-block; margin-right: 8px; padding: 1px 8px; border-radius: 6px; font: 600 0.72rem/1.7 var(--font-sans); letter-spacing: 0.08em; text-transform: uppercase; vertical-align: 0.1em; }
+      .tag.fin { background: var(--blue); color: #000; }
+      .tag.tech { background: transparent; color: var(--sky); border: 1px solid var(--sky); }
+      .tag.both { background: var(--sky); color: #000; }
+
+      /* Timeline */
+      .phases { margin-top: 16px; display: grid; gap: 12px; }
+      .phase { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 16px; }
+      .phase.ship { border-color: var(--blue); }
+      .phase h3 { margin-top: 0; font-size: 1.15rem; }
+      .phase .weeks { color: var(--muted); font-size: 0.88rem; }
+      .phase dl { margin-top: 12px; display: grid; gap: 10px; }
+      .phase dt { font: 600 0.72rem/1.4 var(--font-sans); letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+      .phase dd { color: var(--soft); font-size: 0.95rem; }
+      .phase dd strong { color: var(--text); }
+
+      /* Scorecard */
+      .score > li { grid-template-columns: 1fr auto; column-gap: 16px; align-items: center; }
+      .score .target { font: 600 1.25rem/1.2 var(--font-mono); color: var(--sky); text-align: right; white-space: nowrap; }
+      .score .target small { display: block; font: 500 0.72rem/1.3 var(--font-sans); color: var(--muted); white-space: normal; max-width: 9em; }
+      .score .how { grid-column: 1 / -1; color: var(--muted); font-size: 0.9rem; }
+
+      footer { margin-top: 48px; padding: 28px 0 56px; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.9rem; }
+      footer p + p { margin-top: 6px; }
+
+      @media (min-width: 720px) {
+        .hero { padding-top: 80px; }
+        .cards.two { grid-template-columns: 1fr 1fr; }
+        .rows.three > li { grid-template-columns: 11em 1fr 10em; column-gap: 20px; align-items: baseline; }
+        .rows.three .side { text-align: right; }
+        .phases { grid-template-columns: 1fr 1fr; }
+      }
+      @media (min-width: 1100px) {
+        .wrap.wide { max-width: 1120px; }
+        .phases { grid-template-columns: repeat(4, 1fr); }
+      }
+      @media print {
+        body { background: #fff; color: #000; }
+        .toc, .skip { display: none; }
+        .card, .phase, .callout { background: #fff; border-color: #999; }
+        .card dd, .card > p, .intro, .lead, .bullets li, .steps li, .rows .what, .phase dd, .callout { color: #000; }
+      }
+    </style>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to the plan</a>
+
+    <header class="wrap hero">
+      <p class="eyebrow">FinTech @ IU · Co-presidency</p>
+      <h1>Ryan &amp; Marc: The Plan</h1>
+      <p class="lead">This is the full version of our plan for FinTech @ IU: what changes, when it happens, and what you can hold us to. If you read one section, read <a href="#for-you">What this means for you</a>.</p>
+      <p class="byline">Ryan and Marc, candidates for co-president · Updated December 1, 2026</p>
+    </header>
+
+    <nav class="toc" aria-label="Sections">
+      <ul>
+        <li><a href="#for-you">For you</a></li>
+        <li><a href="#glance">At a glance</a></li>
+        <li><a href="#teams">Project teams</a></li>
+        <li><a href="#research">Research</a></li>
+        <li><a href="#skills">Skill ladder</a></li>
+        <li><a href="#new-members">New members</a></li>
+        <li><a href="#timeline">Timeline</a></li>
+        <li><a href="#running">Running the club</a></li>
+        <li><a href="#scorecard">Scorecard</a></li>
+      </ul>
+    </nav>
+
+    <main id="main">
+      <div class="wrap">
+        <section id="promise" aria-labelledby="promise-h">
+          <h2 id="promise-h">The promise</h2>
+          <p class="intro">Every active member finishes the semester with one piece of shipped work and a 60-second story about what they did on it.</p>
+          <p class="note">Plenty of us have FinTech on a resume. Fewer of us could explain in an interview what we contributed. The committee system gave the club its project work; the next step is to close that gap. We see three causes:</p>
+          <ul class="bullets">
+            <li><strong>Committees have topics, not deliverables.</strong> Without a defined output, a deadline and an owner, work stalls and people drift.</li>
+            <li><strong>Nothing is captured at the end.</strong> Members do the work but never turn it into a result they can describe.</li>
+            <li><strong>Many of us are new.</strong> Members are sharp, but nobody has shown them how to structure a project or the formal finance skills to start one.</li>
+          </ul>
+          <h3>Our plan answers each one with something that has a date attached</h3>
+          <ol class="steps">
+            <li><span><strong>Project Teams:</strong> small, led, chartered and on a clock.</span></li>
+            <li><span><strong>A research track:</strong> a guided path from an interest to a research proposal.</span></li>
+            <li><span><strong>A Fin + Tech skill ladder:</strong> one skill per meeting, used the same night.</span></li>
+            <li><span><strong>A club built for new members:</strong> an on-ramp, pods, open leadership roles and feedback we act on.</span></li>
+          </ol>
+          <p class="callout">We publish the calendar before the first meeting, make <a href="#first-30">seven commitments for the first 30 days</a>, and report a <a href="#scorecard">scorecard</a> back to you at the end.</p>
+        </section>
+
+        <section id="for-you" aria-labelledby="for-you-h">
+          <h2 id="for-you-h">What this means for you</h2>
+          <p class="intro">Find the card that fits you. Weeks count from the first meeting of the semester.</p>
+          <div class="cards two">
+            <div class="card">
+              <h3>New to the club</h3>
+              <p>A Start Here session in weeks 1 and 2, a pod of four or five people, and a starter menu so you can join a project without bringing an idea.</p>
+            </div>
+            <div class="card">
+              <h3>On a committee now</h3>
+              <p>Your committee carries over as a project team once it has a one-page charter, and you present at Demo Day in week 13.</p>
+            </div>
+            <div class="card">
+              <h3>Interested in leading</h3>
+              <p>Every leadership role is posted in week 1 with an open application. Project lead and associate roles are open to freshmen.</p>
+            </div>
+            <div class="card">
+              <h3>Interested in research</h3>
+              <p>A research question clinic in week 4, proposals in week 6, and office hours every other week.</p>
+            </div>
+            <div class="card">
+              <h3>Applying to workshops or internships</h3>
+              <p>An impact card in week 12 (your resume bullet and a 60-second story) and office hours on workshop applications.</p>
+            </div>
+          </div>
+        </section>
+
+        <section id="glance" aria-labelledby="glance-h">
+          <h2 id="glance-h">Plan at a glance</h2>
+          <p class="intro">Each claim maps to one mechanism and one thing you can check for yourself.</p>
+          <div class="cards two">
+            <div class="card">
+              <h3>More involvement and real responsibility</h3>
+              <dl>
+                <div><dt>How we do it</dt><dd>Project Teams of 3 to 5 with a lead, a one-page charter and two checkpoints</dd></div>
+                <div><dt>What you see</dt><dd>Every team presents at Demo Day</dd></div>
+              </dl>
+              <span class="when">Charters week 3 · Demo Day week 13</span>
+            </div>
+            <div class="card">
+              <h3>Development you can talk about</h3>
+              <dl>
+                <div><dt>How we do it</dt><dd>An impact card per member (resume bullet plus a STAR story) and a story workshop</dd></div>
+                <div><dt>What you see</dt><dd>A bullet and a 60-second answer, reviewed by a peer</dd></div>
+              </dl>
+              <span class="when">Weeks 11 to 12</span>
+            </div>
+            <div class="card">
+              <h3>Structured, guided work</h3>
+              <dl>
+                <div><dt>How we do it</dt><dd>Research track: question clinic, proposal template, feedback, funding requests</dd></div>
+                <div><dt>What you see</dt><dd>Up to three proposals put forward for faculty feedback</dd></div>
+              </dl>
+              <span class="when">Clinic week 4 · Proposals week 6</span>
+            </div>
+            <div class="card">
+              <h3>Both halves of the name</h3>
+              <dl>
+                <div><dt>How we do it</dt><dd>Skill ladder: seven blocks alternating finance and tech, each with a hands-on exercise</dd></div>
+                <div><dt>What you see</dt><dd>A skill used on your own project that week</dd></div>
+              </dl>
+              <span class="when">Weeks 3 to 11</span>
+            </div>
+            <div class="card">
+              <h3>A collaborative, inclusive club</h3>
+              <dl>
+                <div><dt>How we do it</dt><dd>Start Here session, pods of 4 to 5, open leadership roles, two pulse surveys</dd></div>
+                <div><dt>What you see</dt><dd>You know someone by week 2; survey results on a slide</dd></div>
+              </dl>
+              <span class="when">Weeks 1 to 4 · Week 10</span>
+            </div>
+            <div class="card">
+              <h3>Growth and progress for the club</h3>
+              <dl>
+                <div><dt>How we do it</dt><dd>An owner for every club responsibility, a published calendar, a scorecard</dd></div>
+                <div><dt>What you see</dt><dd>Calendar before meeting 1; scorecard at the last meeting</dd></div>
+              </dl>
+              <span class="when">Before week 1 · Week 14</span>
+            </div>
+          </div>
+        </section>
+
+        <section id="teams" aria-labelledby="teams-h">
+          <h2 id="teams-h"><span class="num">1</span>Project Teams</h2>
+          <p class="intro">Committees become project teams: small, led, chartered and on a clock.</p>
+          <h3>How a team works</h3>
+          <ul class="bullets">
+            <li><strong>Size and lead.</strong> Three to five members and one project lead. Project lead is a real leadership role, open to any member, freshmen included.</li>
+            <li><strong>Two ways in.</strong> Pitch your own idea at pitch night, or pick from the starter menu below. You do not need to arrive with an idea.</li>
+            <li><strong>One-page charter, due week 3.</strong> The question or product, the deliverable, the finance skill and the tech skill it uses, three milestones, and who owns what.</li>
+            <li><strong>Checkpoints in weeks 6 and 10.</strong> Each team gives a three-minute update to the whole club. Every regular meeting also holds a ten-minute slot for two teams, so project work stays visible.</li>
+            <li><strong>Stuck teams get help, not blame.</strong> A team that misses a checkpoint meets with us that week to cut scope or merge with another team.</li>
+            <li><strong>Demo Day, week 13.</strong> Every team presents for five minutes. We invite faculty, sponsors and alumni, and post each project on the club website.</li>
+          </ul>
+          <p class="note">Existing committees carry over as teams once they have a charter. Nothing that is working gets cancelled.</p>
+
+          <h3>Starter menu</h3>
+          <p class="note">Examples to seed pitch night.</p>
+          <div class="cards two">
+            <div class="card">
+              <h3>Stock pitch on a fintech company</h3>
+              <dl>
+                <div><dt>Finance skill</dt><dd>Pitch format, reading the statements</dd></div>
+                <div><dt>Tech skill</dt><dd>AI-pulled financials checked against the 10-K</dd></div>
+                <div><dt>Deliverable</dt><dd>Five-slide pitch</dd></div>
+              </dl>
+            </div>
+            <div class="card">
+              <h3>Financial statement puller</h3>
+              <dl>
+                <div><dt>Finance skill</dt><dd>The three statements</dd></div>
+                <div><dt>Tech skill</dt><dd>Agentic coding</dd></div>
+                <div><dt>Deliverable</dt><dd>A tool that pulls and summarizes a company’s filings</dd></div>
+              </dl>
+            </div>
+            <div class="card">
+              <h3>Almanac extensions</h3>
+              <dl>
+                <div><dt>Finance skill</dt><dd>Market making and pricing</dd></div>
+                <div><dt>Tech skill</dt><dd>Web development with agentic coding</dd></div>
+                <div><dt>Deliverable</dt><dd>New question sets, game modes or post-game stats</dd></div>
+              </dl>
+            </div>
+            <div class="card">
+              <h3>Market event brief</h3>
+              <dl>
+                <div><dt>Finance skill</dt><dd>Macro and micro event analysis</dd></div>
+                <div><dt>Tech skill</dt><dd>Data pull and charting</dd></div>
+                <div><dt>Deliverable</dt><dd>Two-page brief, presented in the news segment</dd></div>
+              </dl>
+            </div>
+            <div class="card">
+              <h3>Project showcase</h3>
+              <dl>
+                <div><dt>Finance skill</dt><dd>Explaining finance work to an outsider</dd></div>
+                <div><dt>Tech skill</dt><dd>Building web pages</dd></div>
+                <div><dt>Deliverable</dt><dd>Live project pages on the club website</dd></div>
+              </dl>
+            </div>
+            <div class="card">
+              <h3>Sponsor research</h3>
+              <dl>
+                <div><dt>Finance skill</dt><dd>Researching firms</dd></div>
+                <div><dt>Tech skill</dt><dd>A shared tracker</dd></div>
+                <div><dt>Deliverable</dt><dd>Updated sponsorship packet and target list</dd></div>
+              </dl>
+            </div>
+          </div>
+
+          <h3>The impact card</h3>
+          <p class="note">In week 12 every member fills in one card and reviews it with a partner:</p>
+          <ol class="steps">
+            <li><span>What the team built.</span></li>
+            <li><span>What I owned.</span></li>
+            <li><span>One result or number.</span></li>
+            <li><span>One thing I would do differently.</span></li>
+            <li><span>The resume bullet.</span></li>
+          </ol>
+          <p class="note">Partners then answer “Tell me about your work in FinTech” in 60 seconds, in STAR format. This is the step that closes the resume gap.</p>
+          <p class="callout"><strong>Why we think it works.</strong> Almanac started as a game we played at PEAK6 on the Chicago trek. Ryan built it into a web app the club now plays. We want more projects like it, owned by more members.</p>
+        </section>
+
+        <section id="research" aria-labelledby="research-h">
+          <h2 id="research-h"><span class="num">2</span>Research track</h2>
+          <p class="intro">Teams with a research question get a structured path: a clinic to shape the question, a one-page proposal, feedback, and a way to request funding.</p>
+          <p class="note"><strong>Why Ryan runs it.</strong> He took his own research agenda to the Business Economics Research Scholars program (BERS) in Kelley’s business economics department this fall, and proposed Almanac there as a lab experiment. He knows what a workable proposal looks like and where first-time researchers get stuck.</p>
+          <p class="callout"><strong>Where BERS fits.</strong> We are asking BERS whether its faculty will give feedback on member proposals and whether FinTech members can apply for its research grants. We will tell the club what is confirmed before the semester starts. The clinic, the proposals and the club funding requests below go ahead either way.</p>
+
+          <h3>Steps</h3>
+          <ul class="rows three">
+            <li><span class="name">Interest sign-up</span><span class="what">Flag a topic you would research if you knew how to start.</span><span class="side">Week 2</span></li>
+            <li><span class="name">Research question clinic</span><span class="what">Turn an interest into a testable question using a one-page template: the question, why a firm or market cares, the data and where to get it, the method, what result would change your mind, and a budget if one is needed.</span><span class="side">Week 4</span></li>
+            <li><span class="name">Proposals due</span><span class="what">We put up to three forward for faculty feedback.</span><span class="side">Week 6</span></li>
+            <li><span class="name">Build</span><span class="what">Ryan holds research office hours every other week.</span><span class="side">Weeks 7 to 12</span></li>
+            <li><span class="name">Findings</span><span class="what">Research teams present at Demo Day.</span><span class="side">Week 13</span></li>
+          </ul>
+
+          <h3>Funding</h3>
+          <ul class="rows three">
+            <li><span class="name">Data purchase</span><span class="what">BERS grant, if confirmed and the team qualifies. Otherwise a club funding request through KSG or IUSG.</span></li>
+            <li><span class="name">Survey or experiment incentives</span><span class="what">BERS grant, if confirmed and the team qualifies. Otherwise a club funding request through KSG or IUSG.</span></li>
+            <li><span class="name">Event or speaker costs</span><span class="what">A club funding request through KSG or IUSG, then sponsor support.</span></li>
+          </ul>
+          <p class="note">Budgets are part of the week 4 template, so requests go in by week 6 and money can arrive before Demo Day.</p>
+          <p class="note"><strong>One guardrail.</strong> Research that uses club members as subjects needs IU review board approval before any data is collected. Game nights and research data stay separate until then.</p>
+        </section>
+
+        <section id="skills" aria-labelledby="skills-h">
+          <h2 id="skills-h"><span class="num">3</span>Fin + Tech skill ladder</h2>
+          <p class="intro">Every meeting teaches one skill and uses it the same night. The ladder alternates finance and tech so both halves of the name get equal time, and each exercise feeds your team’s project.</p>
+
+          <h3>A typical meeting</h3>
+          <ol class="steps">
+            <li><span><strong>News.</strong> The topic and two questions go out 48 hours ahead. Pods discuss first, then the room. A different member leads each week.</span></li>
+            <li><span><strong>Skill block.</strong> Half teaching, half doing, led by the leadership team or a member who has done it.</span></li>
+            <li><span><strong>Game or team work time</strong>, alternating weeks. Almanac and Four Corner Jeopardy stay.</span></li>
+            <li><span><strong>Team updates.</strong> Two teams give a three-minute update, then announcements.</span></li>
+          </ol>
+
+          <h3>Skill sequence</h3>
+          <ul class="rows ladder">
+            <li><span class="wk">Week 3</span><div><p class="name"><span class="tag fin">Fin</span>Reading the three financial statements</p><p class="what">Find revenue, margin and cash for one company.</p></div></li>
+            <li><span class="wk">Week 4</span><div><p class="name"><span class="tag tech">Tech</span>Pulling financials with AI and checking them against the 10-K</p><p class="what">Pull the same numbers with AI and find one error.</p></div></li>
+            <li><span class="wk">Week 5</span><div><p class="name"><span class="tag fin">Fin</span>Stock pitch format</p><p class="what">Outline a pitch in five lines.</p></div></li>
+            <li><span class="wk">Week 7</span><div><p class="name"><span class="tag tech">Tech</span>Agentic coding: build a small tool</p><p class="what">Get a working script running.</p></div></li>
+            <li><span class="wk">Week 8</span><div><p class="name"><span class="tag fin">Fin</span>Macro and micro event analysis</p><p class="what">Three sentences on how one event moves one stock.</p></div></li>
+            <li><span class="wk">Week 9</span><div><p class="name"><span class="tag tech">Tech</span>Publishing your work</p><p class="what">Draft your team’s project page.</p></div></li>
+            <li><span class="wk">Week 11</span><div><p class="name"><span class="tag both">Both</span>Telling the story: STAR format</p><p class="what">A 60-second answer with a partner.</p></div></li>
+          </ul>
+          <p class="note">Weeks 1 and 2 are the Start Here session and pitch night. Weeks 6 and 10 are checkpoints. Weeks 12 to 14 are impact cards, Demo Day and the scorecard.</p>
+          <p class="note"><strong>Who teaches.</strong> Members teach wherever they can, because teaching a skill is development in itself. The leadership team fills gaps, and two guest speakers a semester cover what we cannot.</p>
+          <p class="note"><strong>Workshop advising.</strong> We hold office hours on IBW, WMW, CFW and SAW applications before each deadline: what we did, what worked and what did not.</p>
+        </section>
+
+        <section id="new-members" aria-labelledby="new-members-h">
+          <h2 id="new-members-h"><span class="num">4</span>A club built for new members</h2>
+          <p class="intro">A new member should know someone by week 2 and own something by week 3.</p>
+          <ul class="bullets">
+            <li><strong>Start Here session, weeks 1 to 2.</strong> What FinTech does, the vocabulary, tool setup, how projects work and how the Kelley workshops fit in. It assumes no prior knowledge.</li>
+            <li><strong>Pods.</strong> Every new member joins a pod of four or five with a returning member as pod lead. Pods sit together for the news discussion, and your pod lead checks in if you miss two meetings in a row.</li>
+            <li><strong>Open leadership.</strong> Every leadership team role is posted in week 1 with a description and an open application. Associate roles let freshmen shadow a VP, which builds next year’s leadership.</li>
+            <li><strong>Contribution before volume.</strong> Small groups talk first, then the room, so quieter members get heard. News and games get a new host each week.</li>
+            <li><strong>Feedback we act on.</strong> A three-question pulse survey in weeks 4 and 10. Results go on a slide at the next meeting, next to what we are changing.</li>
+            <li><strong>Recognition.</strong> One member or team spotlight a week on Instagram and LinkedIn.</li>
+            <li><strong>Community.</strong> One outward-facing event a semester, done well: an open Almanac night with another club, or a finance and AI basics session for a campus group.</li>
+            <li><strong>The fun stays.</strong> Almanac, Four Corner Jeopardy and the spring poker tournament.</li>
+          </ul>
+          <h3>The pulse survey</h3>
+          <ol class="steps">
+            <li><span>I know what I am working on in FinTech. (yes / no)</span></li>
+            <li><span>I could explain my contribution in an interview. (1 to 5)</span></li>
+            <li><span>One thing we should change.</span></li>
+          </ol>
+        </section>
+      </div>
+
+      <div class="wrap wide">
+        <section id="timeline" aria-labelledby="timeline-h">
+          <h2 id="timeline-h">Semester timeline</h2>
+          <p class="intro">Every team has a charter by week 3 and presents at Demo Day in week 13. The semester runs in four phases, and the first three weeks carry the most weight.</p>
+          <div class="phases">
+            <div class="phase">
+              <h3>Launch</h3>
+              <p class="weeks">Weeks 1 to 3</p>
+              <dl>
+                <div><dt>Project teams</dt><dd>Pitch night (week 2). Charters due (week 3).</dd></div>
+                <div><dt>Research track</dt><dd>Interest sign-up (week 2).</dd></div>
+                <div><dt>Skill ladder</dt><dd>Start Here (weeks 1 to 2). Financial statements (week 3).</dd></div>
+                <div><dt>Club</dt><dd>Roles posted, pods set, funding requests in.</dd></div>
+              </dl>
+            </div>
+            <div class="phase">
+              <h3>Build</h3>
+              <p class="weeks">Weeks 4 to 6</p>
+              <dl>
+                <div><dt>Project teams</dt><dd>Team work. Checkpoint 1 (week 6).</dd></div>
+                <div><dt>Research track</dt><dd>Question clinic (week 4). Proposals due (week 6).</dd></div>
+                <div><dt>Skill ladder</dt><dd>AI financials (week 4). Stock pitch (week 5).</dd></div>
+                <div><dt>Club</dt><dd>Pulse survey (week 4).</dd></div>
+              </dl>
+            </div>
+            <div class="phase">
+              <h3>Refine</h3>
+              <p class="weeks">Weeks 7 to 10</p>
+              <dl>
+                <div><dt>Project teams</dt><dd>Team work. Checkpoint 2 (week 10).</dd></div>
+                <div><dt>Research track</dt><dd>Proposal feedback. Office hours.</dd></div>
+                <div><dt>Skill ladder</dt><dd>Build a tool (week 7). Event analysis (week 8). Project page (week 9).</dd></div>
+                <div><dt>Club</dt><dd>Pulse survey and election plan (week 10).</dd></div>
+              </dl>
+            </div>
+            <div class="phase ship">
+              <h3>Ship</h3>
+              <p class="weeks">Weeks 11 to 14</p>
+              <dl>
+                <div><dt>Project teams</dt><dd>Impact cards (week 12). <strong>Demo Day (week 13).</strong></dd></div>
+                <div><dt>Research track</dt><dd>Findings at Demo Day.</dd></div>
+                <div><dt>Skill ladder</dt><dd>Your story (week 11).</dd></div>
+                <div><dt>Club</dt><dd>Scorecard (week 14).</dd></div>
+              </dl>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <div class="wrap">
+        <section id="first-30" aria-labelledby="first-30-h">
+          <h2 id="first-30-h">The first 30 days</h2>
+          <p class="intro">Seven things you can hold us to.</p>
+          <ol class="steps">
+            <li><span>The semester calendar is published before the first meeting.</span></li>
+            <li><span>Leadership roles are posted with open applications in week 1.</span></li>
+            <li><span>The Start Here session is held and every new member is in a pod by week 2.</span></li>
+            <li><span>Pitch night, with a starter menu, happens in week 2.</span></li>
+            <li><span>Every team has a one-page charter by week 3.</span></li>
+            <li><span>Funding requests are filed by week 2.</span></li>
+            <li><span>The first pulse survey goes out in week 4, and we share the results in week 5.</span></li>
+          </ol>
+        </section>
+
+        <section id="running" aria-labelledby="running-h">
+          <h2 id="running-h">How the club will run</h2>
+          <p class="intro">The parts of the club you do not see at meetings are covered too. Here is what each one looks like from a member’s seat.</p>
+          <ul class="rows three">
+            <li><span class="name">Leadership team</span><span class="what">Every role posted with a description and an open application.</span><span class="side">Week 1</span></li>
+            <li><span class="name">Meetings</span><span class="what">The semester calendar and theme, published in advance.</span><span class="side">Before week 1</span></li>
+            <li><span class="name">Recruitment</span><span class="what">A club fair table, a callout meeting and an interest form for new members.</span><span class="side">Start of the semester</span></li>
+            <li><span class="name">Speakers and sponsors</span><span class="what">Guest speakers during the semester, and sponsors invited to Demo Day.</span><span class="side">Weeks 1 to 13</span></li>
+            <li><span class="name">Trek v2</span><span class="what">A dedicated trek lead, a date and a list of target firms.</span><span class="side">Lead named in week 2</span></li>
+            <li><span class="name">Funding</span><span class="what">Club funding requests filed early, so projects and events have money when they need it.</span><span class="side">By week 2</span></li>
+            <li><span class="name">Marketing</span><span class="what">A weekly post plus a member or team spotlight.</span><span class="side">From week 2</span></li>
+            <li><span class="name">Projects</span><span class="what">Pitch night, charters, checkpoints and Demo Day.</span><span class="side">Weeks 2 to 13</span></li>
+            <li><span class="name">Website</span><span class="what">A page for every project, live for Demo Day.</span><span class="side">Weeks 9 to 13</span></li>
+            <li><span class="name">Elections</span><span class="what">Next year’s election timing and rules, proposed to the club in advance.</span><span class="side">Week 10</span></li>
+          </ul>
+          <p class="note"><strong>Leadership team roles we will post:</strong> VP Projects, VP Education, VP Membership, VP Corporate Relations, Treasurer, VP Marketing, Trek Lead and Website Lead, plus project leads and associate roles. We are looking for people who build and who pull others in.</p>
+          <p class="note"><strong>Trek v2 gets its own lead.</strong> It is the most involved thing the club runs, so a dedicated lead, named in week 2, keeps it from crowding out everything else.</p>
+        </section>
+
+        <section id="scorecard" aria-labelledby="scorecard-h">
+          <h2 id="scorecard-h">Scorecard</h2>
+          <p class="intro">We report six numbers to the club at the last meeting, whether or not they look good.</p>
+          <p class="note">The targets below are our starting proposals. We will set final ones against this semester’s attendance and share them at the first meeting.</p>
+          <ul class="rows score">
+            <li><span class="name">Active members on a project team</span><span class="target">70%</span><span class="how">Team rosters against attendance</span></li>
+            <li><span class="name">Chartered teams that present at Demo Day</span><span class="target">80%</span><span class="how">Demo Day lineup</span></li>
+            <li><span class="name">Week 10 attendance as a share of week 2</span><span class="target">75%</span><span class="how">Attendance tracker</span></li>
+            <li><span class="name">Team members with a reviewed impact card</span><span class="target">100%</span><span class="how">Week 12 sign-off</span></li>
+            <li><span class="name">Research proposals put forward for faculty feedback</span><span class="target">3</span><span class="how">Proposal log</span></li>
+            <li><span class="name">“I could explain my contribution in an interview”</span><span class="target">+1 <small>point, week 4 to week 10</small></span><span class="how">Pulse survey</span></li>
+          </ul>
+          <p class="note">If a number misses, the next meeting’s slide says why and what changes.</p>
+        </section>
+
+        <section id="questions" aria-labelledby="questions-h">
+          <h2 id="questions-h">Questions</h2>
+          <p class="intro">Find either of us before or after a meeting, or message us. If something here looks wrong or missing, we want to hear it before the semester starts.</p>
+        </section>
+
+        <footer>
+          <p>Ryan &amp; Marc · FinTech @ IU co-presidency</p>
+          <p>This page lives on the Almanac site. <a href="/">Play Almanac</a></p>
+        </footer>
+      </div>
+    </main>
+  </body>
+</html>

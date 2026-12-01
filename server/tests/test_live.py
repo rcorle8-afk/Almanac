@@ -181,7 +181,8 @@ class TestTables:
 
 
 class TestApi:
-    def test_the_overview_shows_the_next_start_and_tonight_s_room(self, app_db):
+    def test_the_overview_shows_the_next_start_and_tonight_s_room(self, app_db, monkeypatch):
+        monkeypatch.setenv("LIVE_MODE", "1")
         anon = TestClient(app_module.app)
         answer = anon.get("/api/live").json()
         assert answer["hour"] == 21 and answer["rounds"] == 5 and answer["room"] is None

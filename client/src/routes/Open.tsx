@@ -79,6 +79,9 @@ export function Open() {
       <main className={styles.narrowPage}>
         <Brand home="play" />
         <p className={styles.empty}>{error}</p>
+        <a className={styles.quietLink} href="/">
+          Go to the main menu
+        </a>
       </main>
     ) : (
       <BookLoader label="Finding the table" />

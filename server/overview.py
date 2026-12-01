@@ -29,7 +29,7 @@ from pathlib import Path
 
 from fastapi import APIRouter, Request, Response
 
-from server import auth, live, players, social
+from server import auth, features, players, social
 from server.db import Database
 from server.questions.validate import BANK_PATH
 from server.rooms import Hub, Phase
@@ -64,7 +64,7 @@ LAYERS = [
             {"name": "Game", "about": "Rooms, the round's phases and timers, bots, the order book and scoring.", "where": "rooms.py, engine/, protocol.py"},
             {"name": "Accounts and progression", "about": "Google sign-in, sessions, coins, XP and prestige, avatars, the marketplace, achievements.", "where": "auth.py, db.py, cosmetics.py, shop.py, achievements.py"},
             {"name": "Social", "about": "Friends, groups, invites, the bell, phone notifications and reports.", "where": "social.py, social_api.py, push.py, images.py, moderation.py"},
-            {"name": "Crowd modes", "about": "The nightly live game, the open table, and the accuracy flags that guard them.", "where": "live.py, endless.py, anticheat.py"},
+            {"name": "Crowd modes", "about": "The nightly live game and the open table (both switched off for now), and the accuracy flags that guard them.", "where": "live.py, endless.py, anticheat.py, features.py"},
             {"name": "Team tools", "about": "The players page and this overview.", "where": "players.py, overview.py"},
         ],
         "link": "Reads and writes one database file; games in progress stay in memory",
@@ -114,8 +114,8 @@ PAGES = [
     {"path": "/", "name": "Main menu", "about": "Social, Play and Customization as three screens; joining a room by code.", "access": "everyone"},
     {"path": "/play", "name": "A seat at a table", "about": "The phone's game: quote, trade, scores, with the locker and shop a tap away.", "access": "everyone"},
     {"path": "/host", "name": "Host screen", "about": "Opens and runs a room on a big screen; settings, bots and the group invite.", "access": "everyone"},
-    {"path": "/open", "name": "The open table", "about": "The table that never closes, with today's and this week's boards.", "access": "everyone"},
-    {"path": "/live", "name": "Live game", "about": "The nightly 9 PM Eastern game: countdown, lobby and standings. Playing needs a sign-in.", "access": "everyone"},
+    {"path": "/open", "name": "The open table", "about": "The table that never closes, with today's and this week's boards. Hidden since Dec 1, 2026: the page says so until OPEN_TABLE is switched on.", "access": "everyone"},
+    {"path": "/live", "name": "Live game", "about": "The nightly 9 PM Eastern game: countdown, lobby and standings. Hidden since Dec 1, 2026: the page says so until LIVE_MODE is switched on.", "access": "everyone"},
     {"path": "/leaderboard", "name": "Leaderboard", "about": "The top fifty groups and players by prestige.", "access": "signed_in"},
     {"path": "/profile", "name": "Profile", "about": "Your stats, level, bio, badges, handle, notifications and sign-out.", "access": "signed_in"},
     {"path": "/profile/games", "name": "Game history", "about": "Every game you've finished, and each one's table, rounds and your trades.", "access": "signed_in"},
@@ -151,8 +151,9 @@ MODULES = {
     "push.py": "Web push: device subscriptions and the background sender.",
     "images.py": "Uploaded group pictures: decoded and redrawn before they are stored.",
     "moderation.py": "The word list and length limits for bios, handles and group names.",
-    "live.py": "The nightly live game: its scheduler, page API and standings.",
-    "endless.py": "The open table's page API and its daily and weekly boards.",
+    "live.py": "The nightly live game: its scheduler, page API and standings. Switched off for now.",
+    "endless.py": "The open table's page API and its daily and weekly boards. Switched off for now.",
+    "features.py": "The switches for modes that are built but hidden: the live game and the open table.",
     "anticheat.py": "Accuracy flags on the quote log, and the admins' review queue.",
     "players.py": "The players page: every account's record, team access, the Excel file.",
     "overview.py": "This page: the app's structure, plans, services and live status.",
@@ -285,7 +286,8 @@ def status(db: Database, hub: Hub, pusher: object | None) -> dict:
         "switches": [
             {"name": "Sign in with Google", "on": bool(auth.GOOGLE_CLIENT_ID), "expected": True, "about": "GOOGLE_CLIENT_ID is set."},
             {"name": "Phone notifications", "on": pusher is not None, "expected": True, "about": "The VAPID key pair is set."},
-            {"name": "Nightly live game", "on": live.enabled(), "expected": True, "about": "LIVE_MODE isn't 0."},
+            {"name": "Nightly live game", "on": features.live_game(), "expected": False, "about": "LIVE_MODE=1 turns it on. Hidden since Dec 1, 2026, until later in development."},
+            {"name": "Open table", "on": features.open_table(), "expected": False, "about": "OPEN_TABLE=1 turns it on. Hidden since Dec 1, 2026, until later in development."},
             {"name": "Dev sign-in", "on": auth.ALLOW_DEV_LOGIN, "expected": False, "about": "ALLOW_DEV_LOGIN: a fake sign-in for local testing only."},
             {"name": "Unverified questions", "on": os.environ.get("ALLOW_UNVERIFIED_QUESTIONS") == "1", "expected": False, "about": "ALLOW_UNVERIFIED_QUESTIONS: for local playtests only."},
         ],

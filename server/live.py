@@ -9,7 +9,8 @@ saved like any other, marked live, and /live shows the countdown, a Join button,
 game's table and the all-time live standings. Anyone with a confirmed accuracy flag
 (server/anticheat.py) is left off both tables; that is the whole penalty, as decided.
 
-LIVE_MODE=0 turns the nightly room off (tests, local work).
+Hidden since Dec 1, 2026 (server/features.py): the scheduler doesn't run and /api/live answers
+404 unless LIVE_MODE=1.
 """
 
 from __future__ import annotations
@@ -21,9 +22,9 @@ from datetime import datetime, time, timedelta
 from typing import TYPE_CHECKING, Callable
 from zoneinfo import ZoneInfo
 
-from fastapi import APIRouter, Request
+from fastapi import APIRouter, HTTPException, Request
 
-from server import social
+from server import features, social
 from server.auth import current_user
 from server.protocol import RoomConfig
 
@@ -41,8 +42,11 @@ LOBBY_MINUTES = 10
 STANDINGS_SHOWN = 20
 
 
+CLOSED = "The live game isn't running right now. It's coming back later in development."
+
+
 def enabled() -> bool:
-    return os.environ.get("LIVE_MODE", "1") != "0"
+    return features.live_game()
 
 
 def live_config() -> RoomConfig:
@@ -171,6 +175,8 @@ def router_for(hub: Hub) -> APIRouter:
     @router.get("")
     def overview(request: Request) -> dict:
         """What /live shows: the next start, tonight's room if it's open, and the tables."""
+        if not enabled():
+            raise HTTPException(404, CLOSED)
         db = request.app.state.db
         start = next_start(datetime.now(LIVE_ZONE))
         room = hub.rooms.get(LIVE_CODE)

@@ -1,9 +1,6 @@
 {
- "read": "2026-11-19",
- "principles": [
-  "The Program is Social, not the Game",
-  "The Game is the Core Product, not the Business"
- ],
+ "read": "2026-12-01",
+ "principles": [],
  "goals": [
   {
    "section": "Real Life Integration",
@@ -42,7 +39,7 @@
   },
   {
    "section": "Real Life Integration",
-   "goal": "Visibility: Google page",
+   "goal": "Visibility: Google search page",
    "depth": 1,
    "parent": null,
    "order": 5

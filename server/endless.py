@@ -4,6 +4,9 @@ The room logic lives in server/rooms.py (`Room.make_endless`, the house bots, `s
 this module is its page's API and its leaderboards. Rounds are scored and paid one at a time,
 so the boards add up each signed-in player's points over today and this week, Eastern time.
 Anyone whose latest accuracy flag is confirmed is left off them, as on the live tables.
+
+Hidden since Dec 1, 2026 (server/features.py): /api/open answers 404 and the code OPEN can't be
+joined unless OPEN_TABLE=1.
 """
 
 from __future__ import annotations
@@ -11,9 +14,9 @@ from __future__ import annotations
 from datetime import datetime, time, timedelta, timezone
 from typing import TYPE_CHECKING
 
-from fastapi import APIRouter, Request
+from fastapi import APIRouter, HTTPException, Request
 
-from server import social
+from server import features, social
 from server.auth import current_user
 from server.live import LIVE_ZONE, _confirmed
 from server.rooms import ENDLESS_CODE, HOUSE_TRADERS, Phase
@@ -23,6 +26,7 @@ if TYPE_CHECKING:
     from server.rooms import Hub
 
 BOARD_SHOWN = 15
+CLOSED = "The open table is closed for now. It's coming back later in development."
 
 
 def day_start(now: datetime) -> datetime:
@@ -86,6 +90,8 @@ def router_for(hub: Hub) -> APIRouter:
     @router.get("")
     def overview(request: Request) -> dict:
         """What /open shows: who's at the table right now, and today's and this week's boards."""
+        if not features.open_table():
+            raise HTTPException(404, CLOSED)
         db = request.app.state.db
         user = current_user(request)
         viewer = user["id"] if user else None

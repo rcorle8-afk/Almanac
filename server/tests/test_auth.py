@@ -28,7 +28,9 @@ def client(tmp_path, monkeypatch):
 
 def test_config_tells_the_client_what_sign_in_exists(client):
     body = client.get("/api/config").json()
-    assert set(body) == {"google_client_id", "dev_login"}
+    assert set(body) == {"google_client_id", "dev_login", "live_game", "open_table"}
+    # The crowd modes are hidden for now (Ryan, Nov 20, 2026), so the menu offers neither.
+    assert (body["live_game"], body["open_table"]) == (False, False)
 
 
 def test_signed_out_me_is_nobody(client):
