@@ -69,7 +69,7 @@ app.include_router(shop_router)
 app.include_router(social_router)
 app.include_router(push.router)
 app.include_router(anticheat.router)  # M6: the accuracy flags' review queue
-app.include_router(export.router)  # one account's coins, items and friends, for Rumpus to copy; off without EXPORT_KEY
+app.include_router(export.router)  # one account's coins, items and friends, for Ruckus to copy; off without EXPORT_KEY
 app.include_router(players.router)  # the players page: every account's standing, for the team
 app.include_router(overview.router_for(hub))  # the overview page: structure, plans, services, status
 app.include_router(live.router_for(hub))  # M6: the nightly live game

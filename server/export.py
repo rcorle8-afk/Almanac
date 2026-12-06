@@ -1,6 +1,6 @@
 """One account's coins, items, look and friends, for a sister game to copy (Ryan, Dec 5, 2026).
 
-Rumpus, the party game built on the same platform, carries an Almanac player over the first
+Ruckus, the party game built on the same platform, carries an Almanac player over the first
 time they sign in there with the same Google account: it asks this server for the account and
 copies it once. After that the two games' wallets are separate; nothing here changes.
 

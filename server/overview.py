@@ -156,7 +156,7 @@ MODULES = {
     "features.py": "The switches for modes that are built but hidden: the live game and the open table.",
     "anticheat.py": "Accuracy flags on the quote log, and the admins' review queue.",
     "players.py": "The players page: every account's record, team access, the Excel file.",
-    "export.py": "One account's coins, items, look and friends, for Rumpus to copy at a first sign-in there. Off without EXPORT_KEY.",
+    "export.py": "One account's coins, items, look and friends, for Ruckus to copy at a first sign-in there. Off without EXPORT_KEY.",
     "overview.py": "This page: the app's structure, plans, services and live status.",
 }
 # The client isn't on the server's disk in source form, so its areas are described, not measured.
